@@ -1,0 +1,31 @@
+.footer {
+  color: #aab4c8;
+  background: var(--navy-900);
+  border-top: 3px solid var(--coral-500);
+}
+
+.footer .navbar__logo {
+  color: #ffffff;
+}
+
+.footer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.footer__copy {
+  font-size: 0.88rem;
+  color: #7b869c;
+}
+
+@media (max-width: 640px) {
+  .footer__bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

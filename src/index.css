@@ -1,0 +1,90 @@
+:root {
+  /* Brand colours */
+  --navy-950: #070b16;
+  --navy-900: #0b1120;
+  --navy-800: #111a2e;
+  --navy-700: #1b2742;
+  --coral-50: #fff1ee;
+  --coral-100: #ffe0d9;
+  --coral-500: #ff6b57;
+  --coral-600: #f0513c;
+  --coral-700: #d63f2b;
+  --amber-400: #ff8a4c;
+
+  /* Neutrals */
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-600: #475569;
+  --slate-900: #0b1120;
+  --bg: #f5f6fa;
+
+  /* Old names now point to the new colours, so existing CSS keeps working */
+  --indigo-50: var(--coral-50);
+  --indigo-500: var(--coral-500);
+  --indigo-600: var(--coral-600);
+  --indigo-700: var(--coral-700);
+  --violet-600: var(--amber-400);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--slate-900);
+  background: #ffffff;
+}
+
+/* ---------- Layout ---------- */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.main > .auth-page {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.page {
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+  padding-left: 18px;
+  border-left: 5px solid var(--coral-500);
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy-900);
+}
+
+.page-header p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--slate-600);
+}
+
