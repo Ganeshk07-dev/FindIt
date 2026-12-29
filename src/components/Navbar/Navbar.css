@@ -271,3 +271,13 @@
 .auth-buttons--mobile .user-chip {
   padding-bottom: 4px;
 }
+
+.user-chip {
+  text-decoration: none;
+  color: #ffffff
+}
+
+.user-chip:hover {
+  text-decoration: none;
+    color: #ffffff;
+}

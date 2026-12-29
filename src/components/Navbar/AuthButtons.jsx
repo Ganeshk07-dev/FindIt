@@ -1,5 +1,6 @@
+
 import { Link, useNavigate } from "react-router-dom";
-import { LogIn, UserPlus, LogOut } from "lucide-react";
+import { LogIn, UserPlus, LogOut, UserRound } from "lucide-react";
 import useAuth from "../../hooks/useAuth";
 
 function AuthButtons({ variant = "desktop", onNavigate }) {
@@ -12,15 +13,25 @@ function AuthButtons({ variant = "desktop", onNavigate }) {
     if (onNavigate) onNavigate();
   };
 
-  // Logged in: show the user's name and a Logout button
   if (user) {
     return (
       <div className={`auth-buttons auth-buttons--${variant}`}>
-        <span className="user-chip">
-          <span className="user-chip__avatar">{user.name.charAt(0).toUpperCase()}</span>
+        <Link
+          to="/profile"
+          onClick={onNavigate}
+          className="user-chip"
+        >
+          <span className="user-chip__avatar">
+            {user.name.charAt(0).toUpperCase()}
+          </span>
           <span className="user-chip__name">{user.name}</span>
-        </span>
-        <button type="button" className="btn btn--ghost" onClick={handleLogout}>
+        </Link>
+
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={handleLogout}
+        >
           <LogOut size={18} />
           <span>Logout</span>
         </button>
@@ -28,7 +39,6 @@ function AuthButtons({ variant = "desktop", onNavigate }) {
     );
   }
 
-  // Logged out: show Login and Sign Up
   return (
     <div className={`auth-buttons auth-buttons--${variant}`}>
       <Link to="/login" onClick={onNavigate} className="btn btn--ghost">

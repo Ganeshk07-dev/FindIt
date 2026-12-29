@@ -11,6 +11,7 @@ import ReportFound from "./pages/ReportFound";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import NotFound from "./pages/NotFound";
+import Profile from "./pages/Profile"
 
 // Pages where the footer is hidden (focused form pages)
 const NO_FOOTER_PATHS = ["/login", "/signup", "/report-lost", "/report-found"];
@@ -44,6 +45,14 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+  path="/profile"
+  element={
+    <ProtectedRoute>
+      <Profile />
+    </ProtectedRoute>
+  }
+/>
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="*" element={<NotFound />} />
